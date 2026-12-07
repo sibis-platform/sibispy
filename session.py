@@ -21,7 +21,8 @@ import datetime
 import requests
 import hashlib
 import pandas as pd
-from pandas.io.sql import execute
+#from pandas.io.sql import execute
+from sqlalchemy import text
 import re
 import warnings
 from sibispy.svn_util import SibisSvnClient
@@ -1625,7 +1626,7 @@ class Session(object):
             + ".ld_id IN ({0});".format(record_list)
         )
         with self.api["redcap_mysql_db"].connect() as conn:
-            execute(sql, conn)
+            conn.execute(text(sql), conn)
 
         return len(record_list)
 
