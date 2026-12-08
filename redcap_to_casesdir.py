@@ -395,6 +395,12 @@ class redcap_to_casesdir(object):
             # scanner manufacturer map
             scanner_mfg, scanner_model = self.__get_scanner_mfg_and_model__(str(visit_data['mri_scanner']), subject + "-" + visit_code)
 
+            # scanner software version (DICOM 0019,1020)
+            scanner_software = visit_data.get('mri_scanner_software', '')
+            if pandas.isnull(scanner_software):
+                scanner_software = ''
+            scanner_software = str(scanner_software).strip()
+
             # Definig enroll_exception_drinking_2
             if exceeds_criteria_baseline < 0 :
                 exceeds_criteria_baseline=int(subject_data['enroll_exception___drinking'])
@@ -478,6 +484,7 @@ class redcap_to_casesdir(object):
                 ['participant_id', subject],
                 ['scanner', scanner_mfg],
                 ['scanner_model', scanner_model],
+                ['scanner_software', scanner_software],
                 ['visit_date', visit_date],
                 ['ndar_guid_id', ndar_guid_id],
                 ['ndar_guid_anomaly', ndar_guid_anomaly],
