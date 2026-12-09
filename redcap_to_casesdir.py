@@ -540,11 +540,11 @@ class redcap_to_casesdir(object):
                         f"Info: visit data had no '{export_name}' records.")
             return None
 
+        record = record.copy()                # consolidate before insert (avoids PerformanceWarning)
         # add index cols
         record.insert(0, 'subject', subject_code)
         record.insert(1, 'arm',     arm_code)
         record.insert(2, 'visit',   visit_code)
-        record = record.copy()                # avoid fragmentation warning
 
         # ------------------------------------------------------------------
         # 2.  Age conversion + coded-label collectionzd
