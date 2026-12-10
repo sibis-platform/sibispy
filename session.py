@@ -1625,10 +1625,11 @@ class Session(object):
             + table_name
             + ".ld_id IN ({0});".format(record_list)
         )
-        with self.api["redcap_mysql_db"].connect() as conn:
-            conn.execute(text(sql), conn)
+        # begin() commits on success; SQLAlchemy 2 does not autocommit on connect()
+        with self.api["redcap_mysql_db"].begin() as conn:
+            result = conn.execute(text(sql))
 
-        return len(record_list)
+        return result.rowcount
 
     def add_mysql_table_records(
         self,
